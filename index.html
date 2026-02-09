@@ -1,0 +1,21 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "assets/images"
+public_folder: "/assets/images"
+
+collections:
+  - name: "stories"
+    label: "เรื่องเล่าผี"
+    folder: "content/stories"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    format: "json"
+    fields:
+      - { label: "หัวข้อเรื่อง", name: "title", widget: "string" }
+      - { label: "วันที่เล่า", name: "date", widget: "datetime" }
+      - { label: "หมวดหมู่", name: "category", widget: "select", options: ["เรื่องจากทางบ้าน", "ตำนานอาถรรพ์", "ความเชื่อโบราณ"] }
+      - { label: "รูปปก", name: "image", widget: "image" }
+      - { label: "คำโปรยสั้นๆ", name: "description", widget: "text" }
+      - { label: "เนื้อเรื่องเต็ม", name: "body", widget: "markdown" }
